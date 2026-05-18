@@ -16,12 +16,12 @@ import { type Configuration as BaseConfiguration, type Protocol } from "electron
  *  Passes $ED_DEBIAN_CHANGELOG to build.deb.fpm if specified
  */
 
-const DEFAULT_APP_ID = "im.riot.app";
-const NIGHTLY_APP_ID = "im.riot.nightly";
-const NIGHTLY_DEB_NAME = "element-nightly";
+const DEFAULT_APP_ID = "de.elektroehinger.ee-messenger";
+const NIGHTLY_APP_ID = "de.elektroehinger.ee-messenger-nightly";
+const NIGHTLY_DEB_NAME = "ee-messenger-nightly";
 
-const DEFAULT_PROTOCOL_SCHEME = "io.element.desktop";
-const NIGHTLY_PROTOCOL_SCHEME = "io.element.nightly";
+const DEFAULT_PROTOCOL_SCHEME = "de.elektroehinger.ee-messenger";
+const NIGHTLY_PROTOCOL_SCHEME = "de.elektroehinger.ee-messenger-nightly";
 
 interface Pkg {
     name: string;
@@ -141,14 +141,22 @@ const config: Omit<Writable<Configuration>, "electronFuses"> & {
         x64ArchFiles: "**/matrix-seshat/*.node", // hak already runs lipo
     },
     win: {
-        target: ["squirrel", "msi"],
+        target: [
+            {
+                target: "nsis",
+                arch: ["x64"],
+            },
+        ],
         signtoolOptions: {
             signingHashAlgorithms: ["sha256"],
         },
         icon: "build/icons/icon.ico",
     },
-    msi: {
-        perMachine: true,
+    nsis: {
+        oneClick: false,
+        allowToChangeInstallationDirectory: true,
+        installerIcon: "build/icons/icon.ico",
+        shortcutName: "EE-Messenger",
     },
     directories: {
         output: "dist",
