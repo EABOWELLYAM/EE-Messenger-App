@@ -141,22 +141,16 @@ const config: Omit<Writable<Configuration>, "electronFuses"> & {
         x64ArchFiles: "**/matrix-seshat/*.node", // hak already runs lipo
     },
     win: {
-        target: [
-            {
-                target: "nsis",
-                arch: ["x64"],
-            },
-        ],
+        target: ["squirrel"],
         signtoolOptions: {
             signingHashAlgorithms: ["sha256"],
         },
         icon: "build/icons/icon.ico",
     },
-    nsis: {
-        oneClick: false,
-        allowToChangeInstallationDirectory: true,
-        installerIcon: "build/icons/icon.ico",
-        shortcutName: "EE-Messenger",
+    squirrelWindows: {
+        iconUrl: "https://bico.elektroehinger.de/ee-messenger-updates/icon.ico",
+        remoteReleases: "https://bico.elektroehinger.de/ee-messenger-updates/win32/x64/",
+        useAppIdAsId: true,
     },
     directories: {
         output: "dist",
